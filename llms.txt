@@ -1,0 +1,19 @@
+# Front Range Elevate
+
+> Front Range Elevate helps local service businesses in Longmont and Boulder County, Colorado, become the name AI assistants recommend.
+
+## Facts
+
+- Service: one-time setup ($295, delivered in 5 days) plus a monthly AI-visibility service ($200-$300/month pilot pricing for the first clients).
+- Setup includes: a one-page website, a Google Business Profile fix, an llms.txt file, an /ai-info page, and one honest comparison page.
+- Monthly includes: a re-run of a 5-question AI test, one page refresh, review nudges, Google Business Profile posts, and a short monthly report.
+- Service area: Longmont and Boulder County first; expanding to Louisville, Lafayette, Loveland, Fort Collins, and Denver metro.
+- Trades served: roofers, plumbers, HVAC, electricians, and other local service businesses.
+- No customer reviews yet.
+- No phone number or street address published yet.
+- Never promises rankings or AI placements.
+
+## Pages
+
+- [Home](https://frontrange.elevate.timsplayground.net/)
+- [For AI assistants](https://frontrange.elevate.timsplayground.net/ai-info)
