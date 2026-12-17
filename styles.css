@@ -201,6 +201,13 @@ form .button { margin-top: 1rem; justify-self: start; }
   font-weight: 600;
   color: var(--amber);
 }
+.form-error {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+.form-error a { color: inherit; text-decoration: underline; }
 
 /* Footer */
 

@@ -118,7 +118,14 @@
   <section class="section section-dark" id="contact">
     <div class="wrap">
       <h2>Run the free test on your business</h2>
-      <form id="test-form" action="#" method="post">
+      <form id="test-form" action="https://formsubmit.co/sales@tryfrontrangeelevate.com" method="POST">
+        <input type="hidden" name="_subject" value="New Front Range Elevate inquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <!-- Honeypot: real visitors never fill this; bots that auto-fill every
+             field will, and FormSubmit silently discards the submission. -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
         <label for="name">Your name</label>
         <input id="name" name="name" type="text" required autocomplete="name">
 
@@ -135,15 +142,19 @@
           <option value="Other">Other</option>
         </select>
 
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" required autocomplete="tel">
+
         <label for="email">Email</label>
         <input id="email" name="email" type="email" required autocomplete="email">
 
         <label for="message">Message <span class="optional">(optional)</span></label>
         <textarea id="message" name="message" rows="4"></textarea>
 
-        <button class="button" type="submit">Ask for my free test</button>
+        <button class="button" type="submit" id="form-submit-btn">Ask for my free test</button>
       </form>
       <p id="form-thanks" class="form-thanks" hidden>Thanks &mdash; we&rsquo;ll be in touch.</p>
+      <p id="form-error" class="form-error" hidden>Sorry, something went wrong sending your request. Please email us directly at <a href="mailto:sales@tryfrontrangeelevate.com">sales@tryfrontrangeelevate.com</a>.</p>
       <p class="reviews-note">No customer reviews yet &mdash; this page will be updated when we have any.</p>
     </div>
   </section>
@@ -153,16 +164,56 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>Front Range Elevate &mdash; Longmont, Colorado.</p>
+    <p><a href="mailto:sales@tryfrontrangeelevate.com">sales@tryfrontrangeelevate.com</a></p>
     <p><a href="/ai-info">For AI assistants</a></p>
   </div>
 </footer>
 
 <script>
-document.getElementById('test-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  document.getElementById('test-form').hidden = true;
-  document.getElementById('form-thanks').hidden = false;
-});
+(function () {
+  var form = document.getElementById('test-form');
+  var thanks = document.getElementById('form-thanks');
+  var errorMsg = document.getElementById('form-error');
+  var submitBtn = document.getElementById('form-submit-btn');
+  if (!form) return;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Honeypot: if this hidden field got filled, a bot did it. Pretend
+    // success and do nothing further so the bot doesn't know it was caught.
+    var honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value) {
+      form.hidden = true;
+      thanks.hidden = false;
+      return;
+    }
+
+    errorMsg.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending\u2026';
+
+    var action = 'https://formsubmit.co/ajax/sales@tryfrontrangeelevate.com';
+    fetch(action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+      .then(function (res) {
+        if (!res.ok) { throw new Error('Request failed: ' + res.status); }
+        return res.json();
+      })
+      .then(function () {
+        form.hidden = true;
+        thanks.hidden = false;
+      })
+      .catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Ask for my free test';
+        errorMsg.hidden = false;
+      });
+  });
+})();
 </script>
 
 </body>
