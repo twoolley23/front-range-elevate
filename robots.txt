@@ -24,3 +24,5 @@ Allow: /
 
 User-agent: Meta-ExternalAgent
 Allow: /
+
+Sitemap: https://frontrangeelevate.com/sitemap.xml
